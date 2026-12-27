@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>wolfganx_ — otimização de PC, Windows e FPS</title>
+<meta name="description" content="Blog do wolfganx_ sobre otimização de PC: tweaks de Windows, FPS em placa modesta, limpeza de SSD e debloat sem quebrar o sistema.">
+<meta property="og:title" content="wolfganx_ — otimização de PC, Windows e FPS">
+<meta property="og:description" content="Dicas práticas pra deixar teu PC mais leve: FPS em placa modesta, limpeza de SSD, debloat seguro e o WolfTune, programa gratuito de limpeza e otimização.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/wolf.png">
+<style>
+:root{
+  --bg:#0d1117; --bg2:#11161f; --card:#161c26; --border:#232c3a;
+  --text:#e6edf3; --muted:#8b949e; --blue:#58a6ff; --cyan:#39c5cf;
+  --green:#3fb950; --violet:#8957e5; --warn:#d29922;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.65}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(13,17,23,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);z-index:50}
+.nav{display:flex;align-items:center;gap:28px;padding:14px 0;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.25rem;color:var(--text)}
+.logo span{color:var(--blue)}
+.nav nav{display:flex;gap:20px;flex-wrap:wrap}
+.nav nav a{color:var(--muted);font-weight:600;font-size:.95rem}
+.nav nav a:hover{color:var(--text);text-decoration:none}
+.nav .spacer{flex:1}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;font-weight:700;font-size:.95rem;border:1px solid var(--border);color:var(--text);background:var(--card)}
+.btn:hover{text-decoration:none;border-color:var(--blue)}
+.btn.primary{background:var(--green);border-color:var(--green);color:#06130a}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#04101f}
+.hero{padding:64px 0 40px;background:radial-gradient(900px 420px at 20% 0%,rgba(88,166,255,.14),transparent 60%),radial-gradient(700px 380px at 90% 10%,rgba(137,87,229,.14),transparent 60%)}
+.crumb{color:var(--muted);font-size:.9rem;margin-bottom:16px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tag{font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--border);color:var(--blue);background:rgba(88,166,255,.08)}
+.tag.green{color:var(--green);background:rgba(63,185,80,.1)}
+h1{font-size:2.6rem;line-height:1.15;max-width:760px}
+.lede{color:var(--muted);font-size:1.15rem;max-width:720px;margin:18px 0 22px}
+.byline{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.95rem;margin-bottom:26px}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--violet));display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:48px 0}
+section h2.sec{font-size:1.9rem;margin-bottom:8px}
+.sec-sub{color:var(--muted);margin-bottom:28px;max-width:720px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px}
+.wt-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:start}
+.wt-title{font-size:2.4rem}
+.wt-title span{color:var(--cyan)}
+.features{list-style:none;margin:18px 0 24px}
+.features li{padding:8px 0 8px 28px;position:relative;color:var(--muted)}
+.features li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.features b{color:var(--text)}
+.inside{list-style:none}
+.inside li{padding:12px 0;border-bottom:1px solid var(--border);color:var(--muted)}
+.inside li:last-child{border-bottom:none}
+.inside b{color:var(--text)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.chip{padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);font-weight:700;cursor:pointer;font-size:.9rem}
+.chip.active{background:var(--blue);color:#04101f;border-color:var(--blue)}
+.search{width:100%;max-width:380px;padding:11px 16px;border-radius:10px;border:1px solid var(--border);background:var(--bg2);color:var(--text);font-size:.95rem;margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;cursor:pointer;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--blue);transform:translateY(-2px)}
+.card .cat{color:var(--blue);font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.card h3{font-size:1.25rem;line-height:1.3;margin:10px 0}
+.card p{color:var(--muted);font-size:.96rem}
+.card .meta{color:var(--muted);font-size:.85rem;margin-top:16px;display:flex;justify-content:space-between}
+.card .meta b{color:var(--blue)}
+.cover{height:120px;border-radius:12px;margin-bottom:16px;display:flex;align-items:center;justify-content:center;font-size:2.6rem;background:linear-gradient(135deg,rgba(88,166,255,.22),rgba(137,87,229,.22));border:1px solid var(--border)}
+.cover.term{background:#0a0e14;font-family:Consolas,monospace;font-size:.85rem;color:var(--green);padding:14px;justify-content:flex-start;align-items:flex-start;white-space:pre-line;line-height:1.7}
+.empty{color:var(--muted);padding:30px 0;display:none}
+.about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:start}
+.setup{list-style:none}
+.setup li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--border)}
+.setup li:last-child{border-bottom:none}
+.setup span{color:var(--muted)}
+footer{border-top:1px solid var(--border);padding:34px 0;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#artigo{display:none;padding:40px 0 60px}
+#artigo h1{font-size:2.3rem}
+.art-body{max-width:760px}
+.art-body h2{font-size:1.5rem;margin:34px 0 12px}
+.art-body p{margin:12px 0;color:#c9d4e0}
+.art-body ul{margin:12px 0 12px 22px;color:#c9d4e0}
+.art-body li{margin:8px 0}
+.callout{border-radius:12px;padding:16px 18px;margin:20px 0;border:1px solid}
+.callout.warn{background:rgba(210,153,34,.09);border-color:rgba(210,153,34,.45)}
+.callout.tip{background:rgba(63,185,80,.09);border-color:rgba(63,185,80,.45)}
+.back{display:inline-block;margin-bottom:22px;font-weight:700}
+@media(max-width:820px){
+  h1{font-size:2rem}.wt-grid,.about-grid{grid-template-columns:1fr}
+  .nav{gap:14px}section{padding:36px 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#" onclick="goHome(event)">w_ <span>wolfganx_</span></a>
+    <nav>
+      <a href="#" onclick="goHome(event)">Início</a>
+      <a href="#wolftune" onclick="goHome(event,'wolftune')">WolfTune</a>
+      <a href="#artigos" onclick="goHome(event,'artigos')">Artigos</a>
+      <a href="#artigos" onclick="goHome(event,'artigos')">Categorias</a>
+      <a href="#sobre" onclick="goHome(event,'sobre')">Sobre</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn" href="https://www.instagram.com/wolfganx_" target="_blank" rel="noopener">@wolfganx_</a>
+  </div>
+</header>
+
+<main id="home">
+  <div class="hero">
+    <div class="wrap">
+      <div class="crumb">Início / Blog / Em destaque</div>
+      <div class="tags">
+        <span class="tag green">Destaque</span><span class="tag">Ferramentas</span>
+        <span class="tag">Windows</span><span class="tag">Tutorial</span>
+      </div>
+      <h1>Um otimizador gratuito que deixa o Windows do seu jeito</h1>
+      <p class="lede">Nada de script misterioso copiado de fórum de madrugada. Conheça a ferramenta portátil e de código aberto que junta dezenas de ajustes de desempenho e privacidade num painel só — e aprenda a usar sem quebrar nada.</p>
+      <div class="byline"><div class="avatar">W</div><span><b style="color:var(--text)">wolfganx_</b> · 26 de dezembro de 2026 · 6 min de leitura</span></div>
+      <div class="actions">
+        <a class="btn blue" href="#" onclick="openPost('optimizer');return false">Ler o artigo →</a>
+        <a class="btn" href="#artigos">Ver todos os posts</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="wolftune">
+    <div class="wrap">
+      <div class="tags">
+        <span class="tag green">Meu programa</span><span class="tag">Gratuito</span>
+        <span class="tag">Código aberto</span><span class="tag">Windows 10/11</span>
+      </div>
+      <div class="wt-grid">
+        <div>
+          <h2 class="wt-title">Wolf<span>Tune</span></h2>
+          <p class="lede" style="margin-top:10px">Limpeza, varredura e otimização para Windows 10/11 — em português simples, sem apagar nada sem você confirmar.</p>
+          <p style="color:var(--muted)">Esse é o <b style="color:var(--text)">meu próprio programa</b>, feito aqui pelo wolfganx_ — não confundir com o Optimizer do hellzerg, que é o tema do artigo em destaque acima. O WolfTune é <b style="color:var(--text)">gratuito e de código aberto</b>: dá pra baixar, usar e ler exatamente o que ele faz.</p>
+          <ul class="features">
+            <li><b>Simulação antes de apagar:</b> você vê o que sairia e quanto espaço liberaria antes de qualquer exclusão.</li>
+            <li><b>Remoção guiada com quarentena:</b> item suspeito só sai se você marcar e confirmar — e dá pra restaurar.</li>
+            <li><b>Otimização reversível:</b> cada ajuste pode ser desfeito com o botão <b>Desfazer</b>.</li>
+            <li><b>Relatório transparente:</b> todos os comandos executados ficam registrados pra você conferir.</li>
+          </ul>
+          <div class="actions" style="display:flex;gap:12px;flex-wrap:wrap">
+            <a class="btn primary" href="https://github.com/wolfganx/WolfTune/releases" target="_blank" rel="noopener">Baixar o WolfTune grátis ↓</a>
+            <a class="btn" href="https://github.com/wolfganx/WolfTune" target="_blank" rel="noopener">Ver o código no GitHub</a>
+          </div>
+          <p style="color:var(--muted);margin-top:18px">Novidades e dicas do projeto no Instagram: <a href="https://www.instagram.com/wolftune.app" target="_blank" rel="noopener"><b>@wolftune.app</b></a></p>
+        </div>
+        <div class="panel">
+          <h3 style="margin-bottom:6px">O que tem dentro</h3>
+          <ul class="inside">
+            <li><b>Limpeza</b> — Temporários e caches por categoria de risco, com simulação antes de apagar.</li>
+            <li><b>Varredura</b> — Procura itens suspeitos e guia a remoção com quarentena, sem deletar direto.</li>
+            <li><b>Otimização</b> — Ajustes seguros e reversíveis do Windows, com botão Desfazer.</li>
+            <li><b>Saúde do PC</b> — Um retrato rápido de como anda a sua máquina.</li>
+            <li><b>Relatório</b> — Registro dos comandos executados, sem nada escondido.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="artigos">
+    <div class="wrap">
+      <h2 class="sec">Últimos posts</h2>
+      <p class="sec-sub">Teste no meu próprio PC, sem promessa milagrosa: o que funciona, o que é mito e o que pode dar ruim.</p>
+      <div class="filters" id="filters"></div>
+      <input class="search" id="search" type="search" placeholder="Buscar post…" aria-label="Buscar post">
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty">Nenhum post bate com esse filtro. Tenta outra categoria ou limpa a busca.</p>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="wrap about-grid">
+      <div>
+        <h2 class="sec">Quem escreve aqui</h2>
+        <p style="color:var(--muted);margin:14px 0">Sou o <b style="color:var(--text)">wolfganx_</b> e este é meu canto pra falar de PC sem enrolação. Não tenho máquina de outro mundo: tudo que posto aqui foi testado num setup modesto, do tipo que a maioria tem em casa.</p>
+        <p style="color:var(--muted);margin:14px 0 22px">A ideia é simples — <b style="color:var(--text)">espremer desempenho do hardware que você já tem</b>, manter o Windows leve e nunca aplicar tweak que você não sabe desfazer. Se algo não vale a pena, eu falo também.</p>
+        <a class="btn blue" href="#" onclick="openPost('fps');return false">Começar pelo guia de FPS →</a>
+      </div>
+      <div class="panel">
+        <h3 style="margin-bottom:6px">Meu setup de testes</h3>
+        <ul class="setup">
+          <li><span>Processador</span><b>Ryzen 5 2600</b></li>
+          <li><span>Placa de vídeo</span><b>GTX 1650 · 4 GB</b></li>
+          <li><span>Memória</span><b>16 GB DDR4</b></li>
+          <li><span>Sistema</span><b>Windows</b></li>
+          <li><span>Meta</span><b>FPS estável, sem gastar</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="artigo">
+  <div class="wrap">
+    <a class="back" href="#" onclick="goHome(event,'artigos')">← Voltar pros posts</a>
+    <div class="crumb" id="artCrumb"></div>
+    <div class="tags" id="artTags"></div>
+    <h1 id="artTitle"></h1>
+    <p class="lede" id="artLede"></p>
+    <div class="byline"><div class="avatar">W</div><span id="artByline"></span></div>
+    <div class="art-body" id="artBody"></div>
+    <h2 style="margin:48px 0 20px">Continue lendo</h2>
+    <div class="grid" id="artMore"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--text)">w_ wolfganx_</b><br>Otimização de PC, Windows e FPS — testado em hardware de verdade.</div>
+    <div><a href="https://www.instagram.com/wolfganx_" target="_blank" rel="noopener">@wolfganx_</a> · <a href="https://www.instagram.com/wolftune.app" target="_blank" rel="noopener">@wolftune.app</a> · 2026</div>
+  </div>
+</footer>
+
+<script>
+const POSTS = [
+{
+ id:"optimizer", cat:"Ferramentas", date:"26 de dezembro de 2026", read:"6 min",
+ tags:["Ferramentas","Windows","Tutorial","Privacidade"], icon:"🛠️",
+ title:"Um otimizador gratuito que deixa o Windows do seu jeito",
+ excerpt:"Painel único, portátil e de código aberto: dezenas de ajustes de desempenho e privacidade sem editar registro na mão.",
+ body:`
+<h2>O que é essa ferramenta</h2>
+<p>Se você já procurou "como deixar o Windows mais leve", provavelmente caiu em vídeo prometendo dobrar o FPS com um arquivo .reg duvidoso. O caminho que eu recomendo é outro: o <b>Optimizer, do desenvolvedor hellzerg</b>, um programa <b>gratuito, portátil e de código aberto</b> que reúne os ajustes mais úteis do Windows num painel com interruptores liga/desliga.</p>
+<p>Portátil quer dizer que não instala nada: você baixa, abre e usa. Código aberto quer dizer que qualquer pessoa pode ler o que ele faz por baixo dos panos — bem diferente daqueles "otimizadores" fechados que ninguém sabe o que mexem. O projeto fica no GitHub, em <a href="https://github.com/hellzerg/optimizer" target="_blank" rel="noopener">github.com/hellzerg/optimizer</a>.</p>
+<div class="callout warn"><b>Antes de qualquer tweak:</b> crie um ponto de restauração. No Windows, busque "Criar um ponto de restauração", abra a aba Proteção do Sistema e clique em Criar. Se algo sair do seu gosto, você volta atrás em minutos.</div>
+<h2>O que dá pra ajustar</h2>
+<p>O painel é dividido em áreas, e cada item explica o que faz antes de você ligar ou desligar. Os que eu mais uso:</p>
+<ul>
+<li><b>Desempenho:</b> reduz efeitos visuais pesados e ajusta serviços que só consomem recurso em segundo plano.</li>
+<li><b>Privacidade:</b> desliga telemetria e coleta de dados de vários programas de uma vez, sem caçar opção por opção.</li>
+<li><b>Inicialização:</b> mostra o que abre junto com o Windows pra você cortar o que não precisa.</li>
+<li><b>Limpeza:</b> apaga temporários e caches que só ocupam espaço no SSD.</li>
+<li><b>Aplicativos:</b> remove aqueles apps que vêm pré-instalados e você nunca abriu.</li>
+</ul>
+<h2>Como eu uso (e como você deveria)</h2>
+<p>Minha regra é simples: <b>um ajuste por vez, sabendo o que ele faz</b>. Não saia ligando tudo que está desligado só porque parece "otimizado". Alguns serviços fazem falta dependendo do uso — quem imprime, por exemplo, não quer desligar o serviço de impressão.</p>
+<ul>
+<li>Crie o ponto de restauração (sério, faz isso primeiro).</li>
+<li>Comece pela aba de privacidade e pela inicialização: ganho rápido, risco baixo.</li>
+<li>Reinicie o PC e use normalmente por um dia antes de mexer em mais coisa.</li>
+<li>Se algo estranhar, desfaça só aquele item — o painel mostra o estado de cada um.</li>
+</ul>
+<div class="callout tip"><b>Expectativa realista:</b> otimizador nenhum transforma PC fraco em PC forte. O ganho de verdade é um sistema mais responsivo, menos coisa rodando à toa e mais controle seu sobre a máquina. FPS vem do conjunto — e disso eu falo no guia de FPS aqui do blog.</div>
+<h2>Vale a pena?</h2>
+<p>Vale, principalmente pra quem tem hardware modesto e quer o Windows trabalhando a favor, não contra. É gratuito, não pede cadastro, não fica te empurrando plano premium e respeita a regra de ouro: <b>você decide cada ajuste, e tudo dá pra desfazer</b>.</p>`
+},
+{
+ id:"fps", cat:"FPS", date:"20 de dezembro de 2026", read:"7 min",
+ tags:["FPS","Jogos","GTX 1650"], icon:"🎮",
+ title:"Mais FPS sem trocar de placa: o que realmente funciona",
+ excerpt:"Em placa de entrada, cada ajuste conta. Resolução, sombras, limite de quadros e o erro que quase todo mundo comete.",
+ body:`
+<h2>Primeiro: FPS estável ganha de FPS alto</h2>
+<p>Numa placa modesta, o objetivo não é bater número bonito no contador — é <b>não engasgar no meio da ação</b>. Um jogo travado em 45 quadros constantes joga melhor que um oscilando entre 30 e 70. Quase tudo neste guia serve pra achatar essa oscilação.</p>
+<h2>Os ajustes que mais pesam</h2>
+<ul>
+<li><b>Sombras:</b> costuma ser o item mais caro. Baixar de alto pra médio libera muito e muda pouco no visual.</li>
+<li><b>Resolução e escala:</b> jogar em 1080p com escala de renderização em 85–90% é o truque clássico de placa com pouca VRAM.</li>
+<li><b>Reflexos e espelhos:</b> bonitos, caríssimos. Em placa de entrada, baixo ou desligado.</li>
+<li><b>Distância de visão:</b> médio já resolve; no máximo ela cobra do processador também.</li>
+<li><b>Texturas:</b> dependem da VRAM. Com 4 GB, médio é o ponto seguro pra não travar carregando mapa.</li>
+</ul>
+<h2>Limite os quadros (sim, de propósito)</h2>
+<p>Parece contraditório, mas <b>limitar o FPS um pouco abaixo do máximo</b> deixa o jogo mais liso: a placa trabalha folgada, esquenta menos e sobra margem pros momentos pesados. Se seu monitor é 60 Hz e o jogo roda a 55–75, travar em 58 costuma acabar com a sensação de travadinha.</p>
+<div class="callout warn"><b>O erro clássico:</b> deixar o navegador, o Discord com aceleração de hardware e três launchers abertos atrás do jogo. Em PC modesto, cada programa desses rouba memória de vídeo que o jogo queria usar.</div>
+<h2>Fora do jogo também conta</h2>
+<ul>
+<li>Driver de vídeo atualizado — mas sem pressa no dia do lançamento; espera a poeira baixar.</li>
+<li>Modo de jogo do Windows ligado e plano de energia em alto desempenho durante a jogatina.</li>
+<li>Monitor na taxa de atualização certa: muita gente joga a 60 Hz num monitor de 100+ Hz sem saber.</li>
+<li>SSD com espaço livre: disco lotado vira engasgo quando o jogo carrega área nova.</li>
+</ul>
+<div class="callout tip"><b>Teste do jeito certo:</b> mude um ajuste, jogue o mesmo trecho, compare. Mudar tudo de uma vez não ensina nada — e você nunca descobre o que realmente ajudou.</div>`
+},
+{
+ id:"ssd", cat:"Armazenamento", date:"14 de dezembro de 2026", read:"5 min",
+ tags:["SSD","Limpeza","Windows"], icon:"💾",
+ title:"SSD lotado? Limpe sem apagar o que importa",
+ excerpt:"Cache, temporário e pasta esquecida: onde o espaço some, o que pode apagar sem medo e o que você deve conferir antes.",
+ body:`
+<h2>Pra onde foi meu espaço?</h2>
+<p>SSD pequeno lota em silêncio. Um dia tem 40 GB livres, no outro o Windows reclama e você não instalou nada novo. Os culpados de sempre: <b>cache de navegador e de launchers, arquivos temporários, atualizações antigas do Windows e pastas de jogos que você já desinstalou</b> mas deixaram resto pra trás.</p>
+<h2>O que pode apagar sem medo</h2>
+<ul>
+<li><b>Temporários do Windows</b> e da lixeira — lixo de verdade, sem dó.</li>
+<li><b>Cache de navegadores e apps</b> (Discord, Steam, Epic): eles recriam o que precisarem.</li>
+<li><b>Miniaturas e shader cache:</b> ocupam gigas e se regeneram sozinhos.</li>
+<li><b>Instaladores antigos</b> na pasta Downloads que você já usou.</li>
+</ul>
+<h2>O que conferir antes de apagar</h2>
+<ul>
+<li><b>Arquivos de hibernação e memória virtual:</b> dá pra reduzir, mas entenda o efeito antes.</li>
+<li><b>Backups e pontos de restauração antigos:</b> mantenha pelo menos o mais recente.</li>
+<li><b>Pastas de jogos e mods:</b> save game costuma morar junto; confira antes de deletar a pasta inteira.</li>
+</ul>
+<div class="callout warn"><b>Regra que eu sigo:</b> simular antes de apagar. Primeiro listo o que sairia e quanto liberaria, confiro item por item, e só então apago de verdade. Foi exatamente assim que construí meu próprio limpador de SSD — categorias por risco, com o seguro já marcado e o resto esperando minha confirmação.</div>
+<h2>Depois da limpeza</h2>
+<p>Deixe sempre <b>uns 15% do SSD livres</b>. Disco quase cheio fica mais lento pra gravar e o Windows perde espaço de manobra pras atualizações. Limpeza boa é a que você repete a cada mês em cinco minutos, não a faxina desesperada uma vez por ano.</p>`
+},
+{
+ id:"debloat", cat:"Windows", date:"7 de dezembro de 2026", read:"6 min",
+ tags:["Debloat","Windows","Segurança"], icon:"🧹",
+ title:"Debloat sem quebrar o Windows: o caminho seguro",
+ excerpt:"Tirar o excesso que vem de fábrica sem virar refém de script desconhecido. Ordem certa, risco baixo, tudo reversível.",
+ body:`
+<h2>Debloat não é sair apagando tudo</h2>
+<p>Debloat é remover o que veio pré-instalado e você não usa: joguinho patrocinado, app de teste, serviço que acorda sozinho. O problema é que a internet está cheia de <b>script "definitivo" que desliga metade do sistema</b> — e aí a impressora para, a loja quebra e ninguém sabe desfazer.</p>
+<h2>A ordem segura</h2>
+<ul>
+<li><b>1. Ponto de restauração.</b> Sem ele, nem começa.</li>
+<li><b>2. Desinstale pela tela oficial</b> (Configurações → Aplicativos) o que você reconhece e não usa.</li>
+<li><b>3. Corte a inicialização:</b> Gerenciador de Tarefas → Inicializar. Launcher e atualizador não precisam abrir com o Windows.</li>
+<li><b>4. Notificações e sugestões:</b> desligue as dicas e anúncios do menu Iniciar nas configurações.</li>
+<li><b>5. Só então</b> pense em ajustes mais fundos, um por vez, anotando o que mudou.</li>
+</ul>
+<div class="callout warn"><b>Desconfie de promessa grande demais.</b> Se um script promete "+200 FPS" e pede pra rodar como administrador sem mostrar o que faz, feche a aba. Ferramenta séria mostra cada ajuste e deixa você desfazer.</div>
+<h2>O que eu deixo quieto</h2>
+<p>Antivírus do próprio Windows, atualizações de segurança e serviços que eu não sei explicar pra que servem. <b>Se eu não sei o que é, não desligo.</b> O ganho de desligar um serviço misterioso é quase zero; o prejuízo de quebrar algo é uma tarde perdida formatando.</p>
+<div class="callout tip"><b>Resultado esperado:</b> boot mais rápido, menos ícone piscando na bandeja e memória livre pro que importa. Não é mágica — é só o seu PC parando de carregar peso morto.</div>`
+},
+{
+ id:"inicializacao", cat:"Windows", date:"30 de novembro de 2026", read:"4 min",
+ tags:["Windows","Inicialização","Boot"],
+ term:"$ inicializacao --auditar\n# quem abre com o Windows?\n→ corta o que não precisa\n→ boot leve de novo",
+ title:"PC demorando pra ligar? Olhe quem abre junto com ele",
+ excerpt:"Metade da lentidão do boot é programa pedindo carona. Como auditar a inicialização em dois minutos.",
+ body:`
+<h2>O boot lento tem nome e sobrenome</h2>
+<p>Você liga o PC, o Windows aparece rápido — e aí fica um minuto "pensando". Na maioria das vezes não é o sistema: é <b>a fila de programas que se colocaram pra abrir junto</b>. Launcher de jogo, atualizador, app de reunião, sincronizador de nuvem… cada um pegando um pedaço do processador ao mesmo tempo.</p>
+<h2>Auditoria de dois minutos</h2>
+<ul>
+<li>Abra o <b>Gerenciador de Tarefas</b> (Ctrl+Shift+Esc) e vá na aba <b>Inicializar</b>.</li>
+<li>Olhe a coluna de impacto: alto e médio são os primeiros suspeitos.</li>
+<li>Pergunte pra cada um: <b>"preciso disso no segundo em que ligo o PC?"</b> Quase sempre, não.</li>
+<li>Desative sem medo: desativar não desinstala, e dá pra reativar quando quiser.</li>
+</ul>
+<p>O que costuma ficar: antivírus e driver de áudio/vídeo. O que costuma sair: launcher de jogo, Spotify, Discord, atualizador de impressora e qualquer coisa que você abre manualmente quando precisa.</p>
+<div class="callout tip"><b>Depois da faxina:</b> reinicie e cronometre. Em PC modesto, cortar a fila de inicialização é o ganho mais rápido e mais seguro que existe — zero risco, efeito imediato.</div>`
+},
+{
+ id:"mitos", cat:"FPS", date:"23 de novembro de 2026", read:"5 min",
+ tags:["FPS","Mitos","Windows"],
+ term:"$ mitos --desmentir\n# promessa boa demais?\n→ desconfia\n→ testa antes de acreditar",
+ title:"5 mitos de otimização que só fazem você perder tempo",
+ excerpt:"Limpar registro, \"turbo\" de RAM, desfragmentar SSD… o que a ciência do PC modesto já aposentou.",
+ body:`
+<h2>Nem todo tweak é seu amigo</h2>
+<p>A comunidade de otimização mistura coisa boa com folclore. Estes cinco aparecem em todo vídeo de "PC voando" — e nenhum deles entrega o que promete.</p>
+<ul>
+<li><b>"Limpar o registro acelera o PC":</b> registro bagunçado não pesa no desempenho moderno. Limpador agressivo só cria risco de quebrar associação de arquivo.</li>
+<li><b>"Otimizador de RAM libera memória":</b> ele força o Windows a jogar coisa pro disco. A RAM "livre" sobe no gráfico e o PC fica mais lento de verdade.</li>
+<li><b>"Desfragmentar o SSD":</b> SSD não tem cabeça de leitura; desfragmentar só gasta ciclos de escrita à toa. O Windows já faz a manutenção certa sozinho.</li>
+<li><b>"Desligar o antivírus ganha FPS":</b> ganho mínimo ou nenhum em jogo, risco máximo fora dele. Não vale.</li>
+<li><b>"Plano de energia secreto dobra o desempenho":</b> plano de alto desempenho ajuda um pouco em notebook; em desktop, o resto é placebo.</li>
+</ul>
+<h2>O que fazer no lugar</h2>
+<p>Troque mito por hábito: <b>driver em dia, inicialização enxuta, SSD com folga, ajuste gráfico inteligente e um otimizador transparente</b> pros ajustes finos. É menos emocionante que o vídeo do "segredo que a indústria esconde", mas é o que funciona no meu PC — e provavelmente no seu.</p>
+<div class="callout warn"><b>Teste antes de acreditar:</b> se alguém promete ganho, peça o antes/depois no mesmo trecho do jogo. Sem comparação honesta, é só marketing com contador de FPS.</div>`
+}
+];
+
+const CATS = ["Todos","Ferramentas","FPS","Windows","Armazenamento"];
+let activeCat = "Todos";
+
+function cardHTML(p){
+  const cover = p.term
+    ? `<div class="cover term">${p.term}</div>`
+    : `<div class="cover">${p.icon}</div>`;
+  return `<article class="card" onclick="openPost('${p.id}')">
+    ${cover}
+    <div class="cat">${p.cat}</div>
+    <h3>${p.title}</h3>
+    <p>${p.excerpt}</p>
+    <div class="meta"><span>${p.date} · ${p.read}</span><b>Ler →</b></div>
+  </article>`;
+}
+
+function renderFilters(){
+  document.getElementById('filters').innerHTML = CATS.map(c =>
+    `<button class="chip ${c===activeCat?'active':''}" onclick="setCat('${c}')">${c}</button>`).join('');
+}
+function setCat(c){ activeCat = c; renderFilters(); renderGrid(); }
+
+function renderGrid(){
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  const list = POSTS.filter(p =>
+    (activeCat==="Todos" || p.cat===activeCat) &&
+    (!q || (p.title+" "+p.excerpt+" "+p.tags.join(" ")).toLowerCase().includes(q)));
+  document.getElementById('grid').innerHTML = list.map(cardHTML).join('');
+  document.getElementById('empty').style.display = list.length ? 'none' : 'block';
+}
+document.getElementById('search').addEventListener('input', renderGrid);
+
+function openPost(id){
+  const p = POSTS.find(x => x.id===id);
+  if(!p) return;
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('artigo').style.display = 'block';
+  document.getElementById('artCrumb').textContent = `Início / Blog / ${p.cat}`;
+  document.getElementById('artTags').innerHTML = p.tags.map(t=>`<span class="tag">${t}</span>`).join('');
+  document.getElementById('artTitle').textContent = p.title;
+  document.getElementById('artLede').textContent = p.excerpt;
+  document.getElementById('artByline').innerHTML = `<b style="color:var(--text)">wolfganx_</b> · ${p.date} · ${p.read} de leitura`;
+  document.getElementById('artBody').innerHTML = p.body;
+  document.getElementById('artMore').innerHTML = POSTS.filter(x=>x.id!==id).slice(0,3).map(cardHTML).join('');
+  document.title = p.title + " — wolfganx_";
+  history.replaceState(null,'','#'+id);
+  window.scrollTo(0,0);
+}
+
+function goHome(ev, anchor){
+  if(ev) ev.preventDefault();
+  document.getElementById('artigo').style.display = 'none';
+  document.getElementById('home').style.display = 'block';
+  document.title = "wolfganx_ — otimização de PC, Windows e FPS";
+  if(anchor){
+    history.replaceState(null,'','#'+anchor);
+    const el = document.getElementById(anchor);
+    if(el) el.scrollIntoView({behavior:'smooth'});
+  } else {
+    history.replaceState(null,'',' ');
+    window.scrollTo(0,0);
+  }
+}
+
+renderFilters();
+renderGrid();
+const startHash = location.hash.replace('#','');
+if(POSTS.some(p=>p.id===startHash)) openPost(startHash);
+</script>
+</body>
+</html>
